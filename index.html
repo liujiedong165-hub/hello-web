@@ -1,43 +1,51 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>网站已上线</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #fafbf9;
-      color: #1a2924;
-    }
-    h1 {
-      display: flex;
-      align-items: center;
-      gap: .8em;
-      font-size: clamp(1.25rem, 4vw, 1.625rem);
-      font-weight: 500;
-      letter-spacing: .06em;
-    }
-    h1::before {
-      content: "";
-      width: .48em;
-      height: .48em;
-      border-radius: 50%;
-      background: #19b678;
-      box-shadow: 0 0 0 .22em #19b67820;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { background: #101715; color: #f0f6f3; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e7cf">
+  <meta name="description" content="夕凪、月影、朝霧。湖のほとりから眺める、三つの富士。">
+  <title>富士三景</title>
+  <link rel="icon" href="assets/crest.svg">
+  <link rel="preload" href="assets/yuji.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="scene.js" defer></script>
 </head>
 <body>
-  <main><h1>网站已上线</h1></main>
+  <main id="view" data-scene="0">
+    <div id="landscape" aria-hidden="true">
+      <picture class="visible">
+        <source media="(max-aspect-ratio: 7/10)" srcset="assets/phone0.webp">
+        <source media="(max-aspect-ratio: 27/20)" srcset="assets/mid0.webp">
+        <img src="assets/wide0.webp" alt="" fetchpriority="high">
+      </picture>
+    </div>
+    <header>
+      <img width="43" height="43" src="assets/crest.svg" alt="">
+      <h1>富士三景</h1>
+    </header>
+    <section class="inscription" aria-live="polite" aria-atomic="true">
+      <div class="ink">
+        <h2>夕凪</h2>
+        <p><span>風がやみ、</span><span>空は湖にとける。</span></p>
+        <div class="seal" aria-hidden="true">山水</div>
+      </div>
+    </section>
+    <footer>
+      <nav aria-label="風景を選ぶ">
+        <button class="step" type="button" aria-label="前の景色" data-step="-1">
+          <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M26 12H4m8-7-8 7 8 7"/></svg>
+        </button>
+        <span class="folio" aria-hidden="true"><em>01</em><i></i>03</span>
+        <button class="step" type="button" aria-label="次の景色" data-step="1">
+          <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M4 12h22m-8-7 8 7-8 7"/></svg>
+        </button>
+      </nav>
+      <button id="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12v4"/><path d="M7.5 8v12"/><path d="M13 3v22"/><path d="M18.5 9v10"/><path d="M24 6v16"/><path d="M29.5 12v4"/></svg>
+        <span>波の音</span>
+      </button>
+    </footer>
+  </main>
 </body>
 </html>
